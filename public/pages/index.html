@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Simple TODO</title>
+
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <script src="/javascripts/index.js" defer></script>
+</head>
+
+<body>
+    <main>
+        <h1>My Simple TODO</h1>
+        <p>Welcome to My Simple TODO</p>
+
+        <ol id="todoList"></ol>
+
+        <hr>
+
+        <h2>Add a new task</h2>
+
+        <div id="errorMessage" class="error-bar" role="alert" hidden></div>
+
+        <form id="taskForm" method="POST" action="/create" novalidate>
+            <label for="task">Task:</label>
+
+            <input type="text" name="task" id="task" required>
+
+            <button type="submit" id="submitButton">
+                Create Task
+            </button>
+        </form>
+    </main>
+</body>
+</html>
