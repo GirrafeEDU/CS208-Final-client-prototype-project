@@ -1,22 +1,141 @@
+@import url("https://fonts.googleapis.com/css2?family=Italianno&family=Montserrat:wght@400&display=swap");
+
+:root {
+    color-scheme: dark;
+    --green: #10291D;
+    --saffron: #F7C64A;
+    --seasalt: #F7F7F7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+    margin: 0;
+    background: var(--green);
+    color: var(--seasalt);
+    font: 400 1rem/1.5 "Montserrat", Arial, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 400;
 }
 
 a {
-  color: #00B7FF;
+    color: inherit;
 }
+
+.logo {
+    display: block;
+    color: var(--saffron);
+    padding: 1.5rem 1rem;
+    text-align: center;
+    text-decoration: none;
+    font: 400 clamp(2.75rem, 8vw, 5rem)/1.15 "Italianno", cursive;
+}
+
+.logo img {
+    display: block;
+    max-width: min(100%, 18rem);
+    height: auto;
+    margin-inline: auto;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--saffron);
+}
+
+nav {
+    display: flex;
+    border-block: 1px solid var(--saffron);
+}
+
+.flexible {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 0.25rem;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    font-size: clamp(0.875rem, 2.5vw, 1.125rem);
+}
+
+nav > .flexible + .flexible {
+    box-shadow: inset 1px 0 var(--saffron);
+}
+
+.flexible:hover,
+.flexible[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-color: var(--saffron);
+    text-underline-offset: 0.35em;
+    text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--saffron);
+    outline-offset: 3px;
+}
+
+.flexible:focus-visible, .logo:focus-visible {
+    outline-offset: -5px;
+}
+
+main {
+    margin-inline: auto;
+    padding: 2rem;
+}
+
+input, textarea, select, button {
+    max-width: 100%;
+    font: inherit;
+    background: var(--seasalt);
+    color: #000000;
+    padding: 0.65rem;
+    border: 1px solid var(--green);
+    border-radius: 0.3rem;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    box-shadow: 0 0 0 2px var(--saffron);
+}
+
+button:disabled {
+    cursor: wait;
+}
+
 .error-bar {
-    background-color: #fde8e8;
-    color: #9b1c1c;
-    border: 1px solid #f5b5b5;
-    border-left: 5px solid #c62828;
+    background: var(--green);
+    color: var(--seasalt);
+    border: 1px solid var(--saffron);
+    border-left-width: 5px;
     border-radius: 5px;
     padding: 12px 16px;
     margin-bottom: 15px;
-    font-size: 14px;
 }
 
 .error-bar[hidden] {
     display: none;
 }
+
+@media (max-width: 600px) {
+    main {
+        padding: 1rem;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+}
+
