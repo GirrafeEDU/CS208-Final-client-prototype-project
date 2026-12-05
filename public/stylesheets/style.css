@@ -1,7 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Italianno&family=Montserrat:wght@400&display=swap");
 
-/* Global Styling */
-
 :root {
     color-scheme: dark;
     --green: #10291D;
@@ -20,36 +18,20 @@ body {
     font: 400 1rem/1.5 "Montserrat", Arial, sans-serif;
 }
 
+ header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--green);
+}
+
+
 h1, h2, h3, h4, h5, h6 {
     font-weight: 400;
 }
 
 a {
     color: inherit;
-}
-
-img {
-    max-width: 100%;
-    height: auto;
-}
-
-hr {
-    border: 0;
-    border-top: 1px solid var(--saffron);
-}
-
-main {
-    margin-inline: auto;
-    padding: 2rem;
-}
-
-/* Header */
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: var(--green);
 }
 
 .logo {
@@ -68,7 +50,10 @@ header {
     margin-inline: auto;
 }
 
-/* Navigation */
+hr {
+    border: 0;
+    border-top: 1px solid var(--saffron);
+}
 
 nav {
     display: flex;
@@ -100,19 +85,19 @@ nav > .flexible + .flexible {
     text-decoration-thickness: 2px;
 }
 
-/* Accessibility */
-
 :focus-visible {
     outline: 3px solid var(--saffron);
     outline-offset: 3px;
 }
 
-.flexible:focus-visible,
-.logo:focus-visible {
+.flexible:focus-visible, .logo:focus-visible {
     outline-offset: -5px;
 }
 
-/* Forms */
+main {
+    margin-inline: auto;
+    padding: 2rem;
+}
 
 input, textarea, select, button {
     max-width: 100%;
@@ -136,12 +121,6 @@ button:disabled {
     cursor: wait;
 }
 
-textarea {
-    resize: vertical;
-}
-
-/* Error Messages */
-
 .error-bar {
     background: var(--green);
     color: var(--seasalt);
@@ -150,47 +129,64 @@ textarea {
     border-radius: 5px;
     padding: 12px 16px;
     margin-bottom: 15px;
-    overflow-wrap: anywhere;
 }
 
 .error-bar[hidden] {
     display: none;
 }
 
-/* Landing Page */
+@media (max-width: 600px) {
+    main {
+        padding: 1rem;
+    }
 
-.landing .split {
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+}
+/*Landing Page */
+
+.split {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
     align-items: start;
     gap: 3rem;
     padding-top: 4rem;
-}
 
-.landing .three-columns {
+}
+.three-columns
+{
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr 1fr;
     align-items: start;
     gap: 3rem;
+    padding: 1rem;
+}
+ul.three-columns {
+    align-items: center;
+    justify-content: center;
     padding: 1rem 0.25rem;
     text-align: center;
+    text-decoration: none;
     overflow-wrap: anywhere;
     font-size: clamp(0.875rem, 2.5vw, 1.125rem);
     list-style: none;
 }
 
-.landing .three-columns li {
-    min-width: 0;
-}
 
 .landing article {
+    display: block;
     text-align: center;
+
 }
 
 .landing article > :is(h1, h2, h3, h4, h5, h6) {
     text-align: left;
-    margin: 1rem 0;
+    margin: 0rem, 5rem;
 }
+
 
 .landing p {
     font-size: 1.125rem;
@@ -206,11 +202,6 @@ textarea {
     border-radius: 0.75rem;
 }
 
-.landing .price {
-    display: block;
-    margin-top: 0.75rem;
-    font-variant-numeric: tabular-nums;
-}
 
 /* Menu Page */
 
@@ -237,8 +228,34 @@ textarea {
     text-decoration-thickness: 2px;
 }
 
-/* Online Ordering */
+@media (max-width: 600px) {
+    .menu iframe {
+        height: 70vh;
+    }
+}
 
+/* Menu Page */
+.menu {
+    text-align: center;
+}
+
+.menu iframe {
+    display: block;
+    width: 100%;
+    height: 85vh;
+    border: 1px solid var(--saffron);
+    border-radius: 0.5rem;
+    margin-block: 1.5rem;
+}
+
+.menu a:not(.flexible) {
+    text-decoration-color: var(--saffron);
+    text-underline-offset: 0.35em;
+}
+
+.menu a:not(.flexible):hover {
+    text-decoration-thickness: 2px;
+}
 .order-online {
     display: block;
     border: none;
@@ -246,136 +263,39 @@ textarea {
 }
 
 .order-online a {
-    display: inline-block;
-    margin: 0.25rem 0.5rem;
+    margin-inline: 0.5rem;
 }
 
-/* Catering Footer */
+/* Global Footer */
 
-.menu + footer {
+body > footer {
     text-align: center;
     border-top: 1px solid var(--saffron);
     padding: 1.5rem;
 }
 
-.menu + footer address {
+body > footer address {
     font-style: normal;
     overflow-wrap: anywhere;
 }
 
-.menu + footer a {
+body > footer a {
     text-decoration-color: var(--saffron);
     text-underline-offset: 0.35em;
 }
 
-.menu + footer a:hover {
+body > footer a:hover {
     text-decoration-thickness: 2px;
 }
 
-/* Tablet Layout */
-
-@media (max-width: 900px) {
-    .landing .three-columns {
-        gap: 1.5rem;
-    }
-
-    .landing .split {
-        gap: 1.5rem;
-        padding-top: 2rem;
-    }
-
-    .landing p {
-        font-size: 1rem;
-    }
-}
-
-/* Mobile Layout */
-
 @media (max-width: 600px) {
-
-    /* General */
-
-    main {
+    body > footer {
         padding: 1rem;
     }
 
-    /* Header */
-
-    .logo {
-        padding: 0.75rem;
-    }
-
-    .logo img {
-        max-width: min(100%, 12rem);
-    }
-
-    .flexible {
-        padding: 0.75rem 0.25rem;
-        font-size: 0.875rem;
-    }
-
-    /* Forms */
-
-    form {
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-    }
-
-    /* Landing Page */
-
-    .landing .three-columns {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-        padding: 0;
-    }
-
-    .landing .three-columns li {
-        width: 100%;
-        max-width: 350px;
-        margin-inline: auto;
-    }
-
-    .landing .three-columns p {
-        margin-block: 0.5rem;
-    }
-
-    .landing .split {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-        padding-top: 2rem;
-    }
-
-    .landing article > :is(h1, h2, h3, h4, h5, h6) {
-        text-align: center;
-    }
-
-    .landing h1 {
-        font-size: 1.75rem;
-    }
-
-    .landing p {
-        font-size: 1rem;
-        line-height: 1.6;
-        margin-bottom: 1rem;
-    }
-
-    .landing img {
-        border-radius: 0.5rem;
-    }
-
-    /* Menu Page */
-
-    .menu iframe {
-        height: 70vh;
-        margin-block: 1rem;
-    }
-
-    .menu + footer {
-        padding: 1rem;
-    }
-
-    .menu + footer address {
+    body > footer address {
         font-size: 0.9rem;
     }
 }
+
+
