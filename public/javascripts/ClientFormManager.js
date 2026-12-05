@@ -16,6 +16,7 @@ const loadMoreButton = document.getElementById("load-more");
 
 let comments = [];
 let displayedComments = 0;
+const commentsPerPage = 5;
 
 // Load comments when the page opens
 document.addEventListener("DOMContentLoaded", loadComments);
@@ -50,6 +51,7 @@ async function loadComments() {
 
         comments = await response.json();
 
+        // Clear previously displayed comments
         commentsContainer.replaceChildren();
         displayedComments = 0;
 
@@ -71,11 +73,11 @@ async function loadComments() {
     }
 }
 
-// Display ten comments at a time
+// Display the next batch of comments
 function displayComments() {
     const nextComments = comments.slice(
         displayedComments,
-        displayedComments + 5
+        displayedComments + commentsPerPage
     );
 
     for (const comment of nextComments) {
@@ -85,7 +87,7 @@ function displayComments() {
         const date = newComment.querySelector(".comment-date");
         const text = newComment.querySelector(".comment-text");
 
-        // Display customer name and comment safely
+        // Display customer input as plain text to prevent XSS
         author.textContent = comment.customerName;
         text.textContent = comment.comment;
 
@@ -109,7 +111,7 @@ function displayComments() {
     loadMoreButton.hidden = displayedComments >= comments.length;
 }
 
-// Load the next ten comments
+// Load the next batch of comments
 loadMoreButton.addEventListener("click", displayComments);
 
 // Handle comment submission
@@ -152,6 +154,7 @@ commentForm.addEventListener("submit", async function (event) {
         return;
     }
 
+    // Disable button while submitting
     submitButton.disabled = true;
     submitButton.textContent = "Submitting...";
 
@@ -180,7 +183,7 @@ commentForm.addEventListener("submit", async function (event) {
         // Display success message
         submissionStatus.textContent = "Comment submitted successfully!";
 
-        // Refresh the comments
+        // Refresh comments
         await loadComments();
 
     } catch (error) {
@@ -188,12 +191,11 @@ commentForm.addEventListener("submit", async function (event) {
         showError("Unable to reach the server. Please try again later.");
 
     } finally {
+        // Restore the submit button
         submitButton.disabled = false;
         submitButton.textContent = "Submit Comment";
     }
 });
-
-
 
 // Hide errors when the customer starts typing
 nameInput.addEventListener("input", hideError);
