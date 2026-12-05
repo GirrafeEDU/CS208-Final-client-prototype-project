@@ -1,5 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Italianno&family=Montserrat:wght@400&display=swap");
 
+/* Global Styling */
+
 :root {
     color-scheme: dark;
     --green: #10291D;
@@ -11,6 +13,10 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-padding-top: 15rem;
+}
+
 body {
     margin: 0;
     background: var(--green);
@@ -18,21 +24,52 @@ body {
     font: 400 1rem/1.5 "Montserrat", Arial, sans-serif;
 }
 
- header {
+header {
     position: sticky;
     top: 0;
     z-index: 1000;
     background: var(--green);
 }
 
-
 h1, h2, h3, h4, h5, h6 {
     font-weight: 400;
+}
+
+h1 {
+    font-size: clamp(1.75rem, 1.25rem + 2vw, 3rem);
+}
+
+h2 {
+    font-size: clamp(1.25rem, 1rem + 1vw, 2rem);
 }
 
 a {
     color: inherit;
 }
+
+p, a, address {
+    overflow-wrap: anywhere;
+}
+
+img, iframe {
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--saffron);
+}
+
+main {
+    margin-inline: auto;
+    padding: clamp(1rem, 4vw, 2rem);
+}
+
+/* Logo */
 
 .logo {
     display: block;
@@ -50,10 +87,7 @@ a {
     margin-inline: auto;
 }
 
-hr {
-    border: 0;
-    border-top: 1px solid var(--saffron);
-}
+/* Navigation */
 
 nav {
     display: flex;
@@ -85,18 +119,24 @@ nav > .flexible + .flexible {
     text-decoration-thickness: 2px;
 }
 
+/* Keyboard Accessibility */
+
 :focus-visible {
     outline: 3px solid var(--saffron);
     outline-offset: 3px;
 }
 
-.flexible:focus-visible, .logo:focus-visible {
+.flexible:focus-visible,
+.logo:focus-visible {
     outline-offset: -5px;
 }
 
-main {
-    margin-inline: auto;
-    padding: 2rem;
+/* Forms */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
 }
 
 input, textarea, select, button {
@@ -107,6 +147,10 @@ input, textarea, select, button {
     padding: 0.65rem;
     border: 1px solid var(--green);
     border-radius: 0.3rem;
+}
+
+textarea {
+    resize: vertical;
 }
 
 button {
@@ -121,75 +165,63 @@ button:disabled {
     cursor: wait;
 }
 
+/* Error Messages */
+
 .error-bar {
-    background: red;
-    color: var(--seasalt);
+    background: var(--seasalt);
+    color: #000000;
     border: 1px solid var(--saffron);
     border-left-width: 5px;
     border-radius: 5px;
     padding: 12px 16px;
     margin-bottom: 15px;
+    overflow-wrap: anywhere;
 }
 
 .error-bar[hidden] {
     display: none;
 }
 
-@media (max-width: 600px) {
-    main {
-        padding: 1rem;
-    }
-
-    form {
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-    }
-}
-/*Landing Page */
+/* Landing Page and About Page */
 
 .split {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
     align-items: start;
-    gap: 3rem;
-    padding-top: 4rem;
+    gap: clamp(1rem, 4vw, 3rem);
+    padding-top: clamp(2rem, 5vw, 4rem);
+}
 
-}
-.three-columns
-{
+.three-columns {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
     align-items: start;
-    gap: 3rem;
-    padding: 1rem;
-}
-ul.three-columns {
-    align-items: center;
-    justify-content: center;
+    gap: clamp(1rem, 4vw, 3rem);
     padding: 1rem 0.25rem;
     text-align: center;
-    text-decoration: none;
     overflow-wrap: anywhere;
     font-size: clamp(0.875rem, 2.5vw, 1.125rem);
     list-style: none;
 }
 
+.split > *,
+.three-columns > * {
+    min-width: 0;
+}
 
 .landing article {
-    display: block;
     text-align: center;
-
 }
 
 .landing article > :is(h1, h2, h3, h4, h5, h6) {
     text-align: left;
-    margin: 0rem, 5rem;
+    margin: 1rem 0;
 }
 
-
 .landing p {
-    font-size: 1.125rem;
+    font-size: clamp(1rem, 0.95rem + 0.4vw, 1.125rem);
     line-height: 1.8;
     margin-bottom: 1.5rem;
 }
@@ -202,6 +234,14 @@ ul.three-columns {
     border-radius: 0.75rem;
 }
 
+.landing a {
+    text-decoration-color: var(--saffron);
+    text-underline-offset: 0.35em;
+}
+
+.landing a:hover {
+    text-decoration-thickness: 2px;
+}
 
 /* Menu Page */
 
@@ -228,54 +268,29 @@ ul.three-columns {
     text-decoration-thickness: 2px;
 }
 
-@media (max-width: 600px) {
-    .menu iframe {
-        height: 70vh;
-    }
-}
+/* Online Ordering */
 
-/* Menu Page */
-.menu {
-    text-align: center;
-}
-
-.menu iframe {
-    display: block;
-    width: 100%;
-    height: 85vh;
-    border: 1px solid var(--saffron);
-    border-radius: 0.5rem;
-    margin-block: 1.5rem;
-}
-
-.menu a:not(.flexible) {
-    text-decoration-color: var(--saffron);
-    text-underline-offset: 0.35em;
-}
-
-.menu a:not(.flexible):hover {
-    text-decoration-thickness: 2px;
-}
 .order-online {
-    display: block;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
     border: none;
     margin-block: 1.5rem;
 }
 
+.order-online h2 {
+    flex-basis: 100%;
+    margin: 0;
+}
+
 .order-online a {
-    margin-inline: 0.5rem;
+    margin: 0;
+    padding: 0.75rem;
 }
 
-/*Reviews Page*/
-/* Forms */
-
-form {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-}
-
-/* Customer Comments Page */
+/* Reviews Page */
 
 .reviews {
     max-width: 800px;
@@ -300,6 +315,7 @@ form {
 #comment-limit {
     text-align: right;
 }
+
 #comments-container {
     list-style: none;
     padding: 0;
@@ -333,7 +349,7 @@ form {
 body > footer {
     text-align: center;
     border-top: 1px solid var(--saffron);
-    padding: 1.5rem;
+    padding: clamp(1rem, 3vw, 1.5rem);
 }
 
 body > footer address {
@@ -350,9 +366,39 @@ body > footer a:hover {
     text-decoration-thickness: 2px;
 }
 
+/* Mobile Layout */
+
 @media (max-width: 600px) {
-    body > footer {
-        padding: 1rem;
+    html {
+        scroll-padding-top: 0;
+    }
+
+    header {
+        position: static;
+    }
+
+    .logo {
+        padding: 0.75rem;
+    }
+
+    .logo img {
+        max-width: min(100%, 12rem);
+    }
+
+    .flexible {
+        padding: 0.75rem 0.25rem;
+    }
+
+    .landing article > :is(h1, h2, h3, h4, h5, h6) {
+        text-align: center;
+    }
+
+    .landing h1 {
+        text-align: center;
+    }
+
+    .menu iframe {
+        height: 70vh;
     }
 
     body > footer address {
@@ -360,4 +406,14 @@ body > footer a:hover {
     }
 }
 
+/* Short Screens and Landscape Phones */
 
+@media (max-height: 500px) {
+    html {
+        scroll-padding-top: 0;
+    }
+
+    header {
+        position: static;
+    }
+}
