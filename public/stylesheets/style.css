@@ -147,6 +147,24 @@ button:disabled {
     gap: 3rem;
     padding: 1rem;
 }
+.three-columns
+{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: start;
+    gap: 3rem;
+    padding: 1rem;
+}
+ul.three-columns {
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 0.25rem;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    font-size: clamp(0.875rem, 2.5vw, 1.125rem);
+    list-style: none;
+}
 
 
 .landing article {
