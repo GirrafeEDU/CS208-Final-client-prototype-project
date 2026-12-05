@@ -122,7 +122,7 @@ button:disabled {
 }
 
 .error-bar {
-    background: var(--green);
+    background: red;
     color: var(--seasalt);
     border: 1px solid var(--saffron);
     border-left-width: 5px;
@@ -264,6 +264,68 @@ ul.three-columns {
 
 .order-online a {
     margin-inline: 0.5rem;
+}
+
+/*Reviews Page*/
+/* Forms */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Customer Comments Page */
+
+.reviews {
+    max-width: 800px;
+}
+
+.reviews h1,
+.reviews h2,
+.reviews > p,
+#submission-status {
+    text-align: center;
+}
+
+.reviews section {
+    margin-block: 2rem;
+}
+
+.reviews button {
+    align-self: center;
+    padding-inline: 2rem;
+}
+
+#comment-limit {
+    text-align: right;
+}
+#comments-container {
+    list-style: none;
+    padding: 0;
+}
+
+.comment {
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--saffron);
+    overflow-wrap: anywhere;
+}
+
+.comment h3 {
+    margin: 0;
+}
+
+.comment-date {
+    font-size: 0.875rem;
+}
+
+.comment-text {
+    white-space: pre-wrap;
+}
+
+#load-more:not([hidden]) {
+    display: block;
+    margin: 1.5rem auto;
 }
 
 /* Global Footer */

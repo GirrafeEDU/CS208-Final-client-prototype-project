@@ -44,3 +44,46 @@ start by running the following to set up Node.js
 npm install
 npm start
 ```
+
+The website should now be up and running.
+
+
+## Works Cited
+
+### Images
+
+- **Pink Donut** — Adobe Stock. Image ID: 195066857.
+  [Source](https://as1.ftcdn.net/jpg/01/95/06/68/220_F_195066857_inJdqtQYjww5UPi1nkmuIgSKge8carI8.jpg)
+
+- **Croissant** — Pixabay. Image ID: 18987.
+  [Source](https://cdn.pixabay.com/photo/2012/02/29/12/17/bread-18987__180.jpg)
+
+- **Latte** — Pexels. Image ID: 997670.
+  [Source](https://images.pexels.com/photos/997670/pexels-photo-997670.jpeg?auto=compress&cs=tinysrgb&dpr=3&h=750&w=1260)
+
+- **Black Coffee** — Public Domain Pictures.
+  [Source](https://www.publicdomainpictures.net/pictures/300000/velka/black-coffee-1561309250HIb.jpg)
+
+- **Community stock image** — Rawpixel. Image ID: k-181-chim-5117.
+  [Source](https://img.rawpixel.com/s3fs-private/rawpixel_images/website_content/k-181-chim-5117.jpg?w=800&dpr=1&fit=default&crop=default&q=65&vib=3&con=3&usm=15&bg=F4F4F3&ixlib=js-2.2.1&s=6ef73dda6c67f8d945420d063bf48855)
+
+- **Various Donuts** — Vera Kratochvil. Public Domain Pictures.
+  [Source](https://www.publicdomainpictures.net/pictures/270000/velka/various-donuts-15367481880FI.jpg)
+
+- **Wooden Table Interior** — Pexels. Image ID: 143642.
+  [Source](https://images.pexels.com/photos/143642/pexels-photo-143642.jpeg?cs=srgb&dl=wood-table-inside-143642.jpg&fm=jpg)
+
+- **Shared Coffee** — Rawpixel. Image ID: k-93-rung-3501.
+  [Source](https://img.rawpixel.com/s3fs-private/rawpixel_images/website_content/k-93-rung-3501.jpg?w=800&dpr=1&fit=default&crop=default&auto=format&fm=pjpg&q=75&vib=3&con=3&usm=15&bg=F4F4F3&ixlib=js-2.2.1&s=54c54144ac94a87924e43fa2bb6717da)
+
+- **Donuts** — Public Domain Pictures.
+  [Source](https://www.publicdomainpictures.net/pictures/570000/nahled/donuts-1704878395B6n.jpg)
+
+### Typography
+
+- **Italianno Regular** — Google Fonts.
+  [Source](https://fonts.google.com/specimen/Italianno)
+
+- **Montserrat Regular** — Google Fonts.
+  [Source](https://fonts.google.com/specimen/Montserrat)
+

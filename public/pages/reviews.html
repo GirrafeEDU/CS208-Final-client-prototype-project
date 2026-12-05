@@ -1,27 +1,141 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Menu - Downtown Donuts</title>
+    <title>Customer Comments - Downtown Donuts</title>
 
     <link rel="stylesheet" href="/stylesheets/style.css">
-    <script src="/javascripts/index.js" defer></script>
+    <script src="../javascripts/ClientFormManager.js" defer></script>
+    
 </head>
 
 <body>
-    <main>
-        <header>
+
+    <header>
         <a class="logo" href="/index.html">
-            <img src="/images/DownTownDonuts.png" alt="Downtown Donuts">
+            <img src="/images/DownTownDonuts.png" alt="Downtown Donuts Home">
         </a>
-        <nav>
+
+        <nav aria-label="Main navigation">
             <a class="flexible" href="/menu.html">Menu</a>
             <a class="flexible" href="/about.html">About Us</a>
             <a class="flexible" href="/reviews.html" aria-current="page">Reviews</a>
         </nav>
     </header>
+
+    <main class="reviews">
+
+        <h1>Customer Comments</h1>
+
+        <p>
+            We would love to hear about your experience
+            at Downtown Donuts!
+        </p>
+
+        <!-- Comment Submission Form -->
+
+        <section class="comment-section">
+
+            <h2>Leave a Comment</h2>
+
+            <p id="errorMessage" class="error-bar" role="alert" hidden>
+            </p>
+
+            <form id="comment-form" method="post">
+                
+
+                <label for="customer-name">Name</label>
+
+                <input type="text" id="customer-name" name="name" placeholder="Enter your name" maxlength="50"
+                    autocomplete="name" required>
+
+                <label for="customer-comment">Comment</label>
+
+                <textarea id="customer-comment" name="comment" placeholder="Tell us about your experience..." rows="6"
+                    maxlength="500" aria-describedby="comment-limit" required></textarea>
+
+                <small id="comment-limit">
+                    Maximum 500 characters.
+                </small>
+
+                <button type="submit" id="submit-comment">
+                    Submit Comment
+                </button>
+
+                <p id="submission-status" role="status"></p>
+
+            </form>
+           
+
+        </section>
+
+        <hr>
+
+        <!-- Customer Comments -->
+
+        <section class="customer-comments">
+
+            <h2>What Our Customers Are Saying</h2>
+
+            <p id="loading-message" role="status" hidden>
+                Loading comments...
+            </p>
+
+            <p id="empty-message" hidden>
+                No comments yet. Be the first to leave one!
+            </p>
+
+            <p id="comments-error" class="error-bar" role="alert" hidden>
+            </p>
+
+            <ul id="comments-container">
+                <!-- Customer comments will appear here -->
+            </ul>
+
+            <button type="button" id="load-more" hidden>
+                Load More
+            </button>
+
+        </section>
+
+        <!-- Individual Comment Structure -->
+
+        <template id="comment-template">
+
+            <li>
+                <article class="comment">
+
+                    <h3 class="comment-author"></h3>
+
+                    <time class="comment-date"></time>
+
+                    <p class="comment-text"></p>
+
+                </article>
+            </li>
+            
+
+        </template>
+
     </main>
-   </body>
+
+    <footer>
+        
+        <h2>Catering Available!</h2>
+
+        <address>
+            Call <a href="tel:+15558675309">(555) 867-5309</a>
+            or email
+            <a href="mailto:catering@downtowndonuts.com">
+                catering@downtowndonuts.com
+            </a>
+        </address>
+
+    </footer>
+
+</body>
+
 </html>
