@@ -139,3 +139,65 @@ button:disabled {
     }
 }
 
+
+/* Menu Page */
+
+.menu {
+    max-width: 1000px;
+    text-align: center;
+}
+
+.menu iframe {
+    display: block;
+    width: 100%;
+    height: 85vh;
+    border: 1px solid var(--saffron);
+    border-radius: 0.5rem;
+    margin-block: 1.5rem;
+}
+
+.menu a:not(.flexible) {
+    text-decoration-color: var(--saffron);
+    text-underline-offset: 0.35em;
+}
+
+.menu a:not(.flexible):hover {
+    text-decoration-thickness: 2px;
+}
+
+@media (max-width: 600px) {
+    .menu iframe {
+        height: 70vh;
+    }
+}
+
+/* Menu Page */
+.menu {
+    text-align: center;
+}
+
+.menu iframe {
+    display: block;
+    width: 100%;
+    height: 85vh;
+    border: 1px solid var(--saffron);
+    border-radius: 0.5rem;
+    margin-block: 1.5rem;
+}
+
+.menu a:not(.flexible) {
+    text-decoration-color: var(--saffron);
+    text-underline-offset: 0.35em;
+}
+
+.menu a:not(.flexible):hover {
+    text-decoration-thickness: 2px;
+}
+
+@media (max-width: 600px) {
+    .menu iframe {
+        height: 70vh;
+    }
+}
+
+
