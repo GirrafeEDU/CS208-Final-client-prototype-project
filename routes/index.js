@@ -96,7 +96,7 @@ router.post("/createComment", function (req, res) {
                     console.error("Error adding comment:", err);
 
                     return res.status(500).json({
-                        message: "Unable to submit comment. Please try again."
+                        message: "Unable to submit comment to the database. Please try again."
                     });
                 }
 
